@@ -52,10 +52,10 @@ public class BaseExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = {HttpClientErrorException.class})
     public ResponseEntity<?> handleHttpClientErrorException(HttpClientErrorException ex) {
 
-        if (ex.getRawStatusCode() == HttpStatus.NOT_FOUND.value()) {
+        if (ex.getStatusCode() == HttpStatus.NOT_FOUND) {
             return new ResponseEntity<ErrorResponse>(
                     new ErrorResponse(404, "Resource cannot be found, Validate the URL"), HttpStatus.NOT_FOUND);
-        } else if (ex.getRawStatusCode() == HttpStatus.FORBIDDEN.value()) {
+        } else if (ex.getStatusCode() == HttpStatus.FORBIDDEN) {
             return new ResponseEntity<ErrorResponse>(new ErrorResponse(403, "Forbidden, Access Denied"),
                     HttpStatus.FORBIDDEN);
         }
