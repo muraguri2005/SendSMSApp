@@ -1,0 +1,11 @@
+### POST Sms
+POST http://localhost:8080/sms
+Authorization: Bearer {{$auth.token("token")}}
+Content-Type: application/json
+
+{
+  "recipient": "+254700100000",
+  "message": "Go Home"
+}
+
+###

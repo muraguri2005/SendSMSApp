@@ -7,7 +7,7 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 
 import com.datatab.controller.dto.SmsDto;
-import com.datatab.exception.BaseExceptionHandler;
+import com.datatab.exception.ExceptionHandler;
 import com.datatab.service.SmsService;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -33,7 +33,7 @@ public class SmsControllerTests {
         when(smsService.findAll(any())).thenReturn(new PageImpl<>(List.of(new SmsDto()), Pageable.ofSize(1), 1));
         webTestClient = WebTestClient.bindToController(new SmsController(smsService))
                 .argumentResolvers(argumentResolverConfigurer -> argumentResolverConfigurer.addCustomResolver(new ReactivePageableHandlerMethodArgumentResolver()))
-                .controllerAdvice(new BaseExceptionHandler())
+                .controllerAdvice(new ExceptionHandler())
                 .build();
     }
 
