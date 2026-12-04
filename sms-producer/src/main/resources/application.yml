@@ -10,6 +10,11 @@ spring:
     timeout-per-shutdown-phase: 1m
   kafka:
     bootstrap-servers: PLAINTEXT://localhost:9092
+  web:
+    error:
+      include-binding-errors: always
+      include-message: always
+      include-stacktrace: always
 com:
   datatab:
     send-sms-queue-name: SEND_SMS_QUEUE
@@ -23,7 +28,3 @@ management:
         include: "*"
 server:
   shutdown: graceful
-  error:
-    include-binding-errors: always
-    include-message: always
-    include-stacktrace: always

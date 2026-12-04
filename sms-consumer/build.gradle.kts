@@ -26,14 +26,14 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webflux")
     implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
-    implementation("org.springframework.kafka:spring-kafka")
-    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:2.8.3")
+    implementation("org.springframework.boot:spring-boot-starter-kafka")
+    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.0")
     implementation("com.github.AfricasTalkingLtd.africastalking-java:core:3.4.11")
     runtimeOnly("com.h2database:h2")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("io.projectreactor:reactor-test")
-    testImplementation("org.springframework.kafka:spring-kafka-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-kafka-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
