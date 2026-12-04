@@ -1,49 +1,41 @@
 package com.datatab.service;
 
-import com.datatab.config.CustomMapper;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+import java.security.Principal;
+import java.util.List;
+
 import com.datatab.controller.dto.SmsDto;
 import com.datatab.domain.Sms;
 import com.datatab.mapper.SmsMapper;
 import com.datatab.mapper.SmsMapperImpl;
 import com.datatab.properties.SmsProducerProperties;
 import com.datatab.repository.SmsRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import tools.jackson.databind.ObjectMapper;
 
-import java.security.Principal;
-import java.util.List;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
-
-@ExtendWith(SpringExtension.class)
-@SpringBootTest(classes = {SmsService.class, SmsRepository.class, CustomMapper.class})
-@Import({SmsMapperImpl.class})
+@SpringBootTest(classes = {SmsService.class, SmsRepository.class, ObjectMapper.class, SmsMapperImpl.class})
 public class SmsServiceTests {
     @MockitoBean
-    SmsRepository smsRepository;
+    private SmsRepository smsRepository;
     @Autowired
-    SmsService smsService;
-    @Autowired
-    ObjectMapper objectMapper;
+    private SmsService smsService;
     @MockitoBean
-    SmsProducerProperties smsProducerProperties;
+    private SmsProducerProperties smsProducerProperties;
     @MockitoBean
-    KafkaTemplate<String, String> kafkaTemplate;
+    private KafkaTemplate<String, String> kafkaTemplate;
     @MockitoBean
-    Principal principal;
-    SmsDto smsDto = new SmsDto();
+    private Principal principal;
+    private final SmsDto smsDto = new SmsDto();
     @Autowired
     private SmsMapper smsMapper;
 
@@ -55,7 +47,6 @@ public class SmsServiceTests {
         smsDto.id = 1L;
         var mockSms = smsMapper.smsDtoToSms(smsDto);
         mockSms.id = 1L;
-        System.out.println(mockSms.id);
         when(smsRepository.save(any())).thenReturn(mockSms);
         when(smsRepository.findAll(Pageable.ofSize(1))).thenReturn(new PageImpl<>(List.of(new Sms()), Pageable.ofSize(1), 1));
     }

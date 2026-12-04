@@ -1,19 +1,18 @@
 package com.datatab.service;
 
+import java.util.List;
+
 import com.africastalking.AfricasTalking;
 import com.africastalking.sms.Recipient;
 import com.datatab.domain.Sms;
 import com.datatab.domain.enums.SmsStatus;
 import com.datatab.properties.SmsConsumerProperties;
 import com.datatab.repository.SmsRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class SendSMSService {
@@ -22,7 +21,7 @@ public class SendSMSService {
     private final Logger log = LoggerFactory.getLogger(this.getClass());
     private final ObjectMapper objectMapper;
 
-    public SendSMSService(SmsService smsService, SmsRepository smsRepository, SmsConsumerProperties smsConsumerProperties, @Qualifier("objectMapper") ObjectMapper objectMapper) {
+    public SendSMSService(SmsService smsService, SmsRepository smsRepository, SmsConsumerProperties smsConsumerProperties, ObjectMapper objectMapper) {
         AfricasTalking.initialize(smsConsumerProperties.africasTalkingUsername(), smsConsumerProperties.africasTalkingPassword());
         this.smsService = smsService;
         this.smsRepository = smsRepository;

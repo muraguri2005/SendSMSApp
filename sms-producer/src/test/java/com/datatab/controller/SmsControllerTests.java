@@ -1,10 +1,14 @@
 package com.datatab.controller;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import java.util.List;
+
 import com.datatab.controller.dto.SmsDto;
 import com.datatab.exception.BaseExceptionHandler;
 import com.datatab.service.SmsService;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -14,12 +18,7 @@ import org.springframework.data.web.ReactivePageableHandlerMethodArgumentResolve
 import org.springframework.http.MediaType;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Mono;
-
-import java.util.List;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import tools.jackson.databind.ObjectMapper;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class SmsControllerTests {
@@ -39,7 +38,7 @@ public class SmsControllerTests {
     }
 
     @Test
-    void whenMessageIsBlankOrNullThenBadRequest() throws JsonProcessingException {
+    void whenMessageIsBlankOrNullThenBadRequest() {
         var smsDto = new SmsDto();
         smsDto.recipient = "+254700000001";
         webTestClient.post().uri("/sms")
@@ -49,7 +48,7 @@ public class SmsControllerTests {
     }
 
     @Test
-    void whenRecipientIsBlankOrNullThenBadRequest() throws JsonProcessingException {
+    void whenRecipientIsBlankOrNullThenBadRequest() {
         var smsDto = new SmsDto();
         smsDto.message = "Go Home";
         webTestClient.post().uri("/sms")
@@ -59,7 +58,7 @@ public class SmsControllerTests {
     }
 
     @Test
-    void whenDataIsValidThenSuccess() throws JsonProcessingException {
+    void whenDataIsValidThenSuccess() {
         var smsDto = new SmsDto();
         smsDto.message = "Go Home";
         smsDto.recipient = "+254700000001";
