@@ -42,7 +42,7 @@ public class SmsServiceTests {
     SmsProducerProperties smsProducerProperties;
     @MockitoBean
     KafkaTemplate<String, String> kafkaTemplate;
-    @Mock
+    @MockitoBean
     Principal principal;
     SmsDto smsDto = new SmsDto();
     @Autowired
