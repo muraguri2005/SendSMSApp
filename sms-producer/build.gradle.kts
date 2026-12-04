@@ -25,7 +25,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-kafka")
-	implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.0")
+	implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.1")
 	implementation("org.mapstruct:mapstruct:1.6.3")
 	runtimeOnly("com.h2database:h2")
 	annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")

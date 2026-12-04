@@ -60,18 +60,20 @@ public class AuthServerConfig {
     @Bean
     @Order(1)
     SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
-        OAuth2AuthorizationServerConfiguration.applyDefaultSecurity(http);
-        http.getConfigurer(OAuth2AuthorizationServerConfigurer.class)
-                .oidc(Customizer.withDefaults());
+        OAuth2AuthorizationServerConfigurer authorizationServerConfigurer =
+                OAuth2AuthorizationServerConfigurer.authorizationServer();
         http
-                .exceptionHandling(configurer ->
-                        configurer.defaultAuthenticationEntryPointFor(new LoginUrlAuthenticationEntryPoint("/login")
-                                , new MediaTypeRequestMatcher(MediaType.TEXT_HTML)
-                        )
+                .securityMatcher(authorizationServerConfigurer.getEndpointsMatcher())
+                .with(authorizationServerConfigurer, (authorizationServer) ->
+                        authorizationServer.oidc(Customizer.withDefaults())
                 )
-                .oauth2ResourceServer((resourceServer) -> resourceServer
-                        .jwt(withDefaults()));
-
+                .authorizeHttpRequests((authorize) -> authorize.anyRequest().authenticated())
+                .exceptionHandling((exceptions) -> exceptions
+                        .defaultAuthenticationEntryPointFor(
+                                new LoginUrlAuthenticationEntryPoint("/login"),
+                                new MediaTypeRequestMatcher(MediaType.TEXT_HTML)
+                        )
+                );
         return http.build();
     }
 
@@ -170,13 +172,13 @@ public class AuthServerConfig {
 
     @Bean
     public AuthorizationServerSettings authorizationServerSettings() {
-        return AuthorizationServerSettings.builder().issuer("http://localhost:9000").build();
+        return AuthorizationServerSettings.builder().issuer("http://localhost:9000")
+                .build();
     }
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider(UserAuthenticationService userAuthenticationService) {
-        DaoAuthenticationProvider auth = new DaoAuthenticationProvider();
-        auth.setUserDetailsService(userAuthenticationService);
+        DaoAuthenticationProvider auth = new DaoAuthenticationProvider(userAuthenticationService);
         auth.setPasswordEncoder(passwordEncoder);
         return auth;
     }

@@ -27,7 +27,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-kafka")
-    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.1")
     implementation("com.github.AfricasTalkingLtd.africastalking-java:core:3.4.11")
     runtimeOnly("com.h2database:h2")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
