@@ -1,14 +1,25 @@
 package com.datatab.domain;
 
-import com.datatab.domain.enums.SmsStatus;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-
 import java.util.Date;
+
+import com.datatab.domain.enums.SmsStatus;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 
 @Entity
 @Table(name = "sms")
+@DynamicInsert
+@DynamicUpdate
 public class Sms {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,14 +48,6 @@ public class Sms {
     public String statusComments;
 
     public String externalId;
-
-    @Column(nullable = false)
-    @NotNull(message = "createdOn is required")
-    public Date createdOn;
-
-    @Column(nullable = false)
-    @NotNull(message = "createdBy is required")
-    public String createdBy;
 
     @Column(nullable = false)
     @NotNull(message = "transmissionTime is required")

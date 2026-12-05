@@ -1,8 +1,12 @@
 package com.datatab.service;
 
+import java.net.InetSocketAddress;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import com.africastalking.AfricasTalking;
+import com.africastalking.SmsService;
 import com.africastalking.sms.Recipient;
 import com.datatab.domain.Sms;
 import com.datatab.domain.enums.SmsStatus;
@@ -16,14 +20,12 @@ import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class SendSMSService {
-    final SmsService smsService;
-    final SmsRepository smsRepository;
+    private final SmsRepository smsRepository;
     private final Logger log = LoggerFactory.getLogger(this.getClass());
     private final ObjectMapper objectMapper;
 
-    public SendSMSService(SmsService smsService, SmsRepository smsRepository, SmsConsumerProperties smsConsumerProperties, ObjectMapper objectMapper) {
+    public SendSMSService(SmsRepository smsRepository, SmsConsumerProperties smsConsumerProperties, ObjectMapper objectMapper) {
         AfricasTalking.initialize(smsConsumerProperties.africasTalkingUsername(), smsConsumerProperties.africasTalkingPassword());
-        this.smsService = smsService;
         this.smsRepository = smsRepository;
         this.objectMapper = objectMapper;
     }
@@ -33,7 +35,7 @@ public class SendSMSService {
         Sms sms = null;
         try {
             sms = objectMapper.readValue(smsString, Sms.class);
-            com.africastalking.SmsService atSmsService = AfricasTalking.getService(AfricasTalking.SERVICE_SMS);
+            SmsService atSmsService = AfricasTalking.getService(AfricasTalking.SERVICE_SMS);
             log.info("sending sms via africastalking");
             List<Recipient> response = atSmsService.send(sms.message, "RMG", new String[]{sms.recipient}, true);
             sms.status = SmsStatus.SENT;
@@ -59,10 +61,37 @@ public class SendSMSService {
             }
         }
         try {
-            smsService.update(sms);
+            update(sms);
         } catch (Exception e) {
             log.error("error saving ");
         }
 
+    }
+
+    public Sms update(Sms sms) throws Exception {
+        smsRepository.findById(sms.id).orElseThrow(() -> new Exception("sms not found"));
+        return smsRepository.save(sms);
+    }
+
+
+    public Optional<Sms> findByExternalId(String externalId) {
+        return smsRepository.findByExternalId(externalId);
+    }
+
+    public void receiveSmsCallback(Map<String, String> queryParams, InetSocketAddress remoteAddress) {
+        try {
+            var status = queryParams.get("status");
+            var id = queryParams.get("id");
+            var failureReason = queryParams.get("failureReason");
+            log.info("received sms delivery report from {} with id {}, status {} and failureReason {}", remoteAddress, id, status, failureReason);
+            Sms sms = findByExternalId(id).orElseThrow(() -> new Exception("sms not found"));
+            sms.status = SmsStatus.valueOf(status);
+            if (failureReason != null && !failureReason.isEmpty())
+                sms.statusComments = failureReason;
+            var updated = update(sms);
+            log.info("sms with id {} updated successfully", updated.id);
+        } catch (Exception e) {
+            log.error("error receiving sms callback", e);
+        }
     }
 }
