@@ -9,7 +9,9 @@ spring:
   lifecycle:
     timeout-per-shutdown-phase: 1m
   kafka:
-    bootstrap-servers: PLAINTEXT://localhost:9092
+    bootstrap-servers: localhost:9092
+    security:
+      protocol: PLAINTEXT
   web:
     error:
       include-binding-errors: always

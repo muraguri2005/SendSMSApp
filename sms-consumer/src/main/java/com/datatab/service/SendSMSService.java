@@ -58,8 +58,6 @@ public class SendSMSService {
                 sms.statusComments = e.getMessage();
             }
         }
-
-
         try {
             smsService.update(sms);
         } catch (Exception e) {
